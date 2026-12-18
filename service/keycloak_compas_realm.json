@@ -645,6 +645,17 @@
           "attributes": {}
         }
       ],
+      "validation-service": [
+        {
+          "id": "6bdfcadd-444d-432d-8524-5b8acee54d07",
+          "name": "SCL_VALIDATION",
+          "description": "Role that grants permission for SCL file and rule validations",
+          "composite": false,
+          "clientRole": true,
+          "containerId": "ad176f99-a00c-4b3a-b5a3-c5af0b1f023a",
+          "attributes": {}
+        }
+      ],
       "scl-validator": [
         {
           "id": "2ecc19e1-028e-4f00-aa26-458bb699b174",
@@ -764,6 +775,9 @@
       "attributes": {},
       "realmRoles": [],
       "clientRoles": {
+        "validation-service": [
+          "SCL_VALIDATION"
+        ],
         "scl-auto-alignment": [
           "USER"
         ],
@@ -822,6 +836,9 @@
       "clientRoles": {
         "scl-auto-alignment": [
           "USER"
+        ],
+        "validation-service": [
+          "SCL_VALIDATION"
         ],
         "scl-data-service": [
           "ICD_READ",
@@ -949,6 +966,9 @@
         ],
         "cim-mapping": [
           "USER"
+        ],
+        "validation-service": [
+          "SCL_VALIDATION"
         ],
         "scl-validator": [
           "USER"
@@ -1587,6 +1607,88 @@
           "consentRequired": false,
           "config": {
             "included.client.audience": "scl-data-service",
+            "id.token.claim": "false",
+            "access.token.claim": "true",
+            "userinfo.token.claim": "false"
+          }
+        }
+      ],
+      "defaultClientScopes": [
+        "web-origins",
+        "roles",
+        "profile",
+        "email"
+      ],
+      "optionalClientScopes": [
+        "address",
+        "phone",
+        "offline_access",
+        "microprofile-jwt"
+      ]
+    },
+    {
+      "id": "ad176f99-a00c-4b3a-b5a3-c5af0b1f023a",
+      "clientId": "validation-service",
+      "name": "Validation Service",
+      "description": "The Validation Service to validate SCL Files and rules",
+      "rootUrl": "http://##COMPAS_HOSTNAME##/",
+      "adminUrl": "http://##COMPAS_HOSTNAME##/",
+      "surrogateAuthRequired": false,
+      "enabled": true,
+      "alwaysDisplayInConsole": false,
+      "clientAuthenticatorType": "client-secret",
+      "redirectUris": [
+        "http://##COMPAS_HOSTNAME##/*"
+      ],
+      "webOrigins": [
+        "http://##COMPAS_HOSTNAME##"
+      ],
+      "notBefore": 0,
+      "bearerOnly": false,
+      "consentRequired": false,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": false,
+      "publicClient": true,
+      "frontchannelLogout": false,
+      "protocol": "openid-connect",
+      "attributes": {
+        "id.token.as.detached.signature": "false",
+        "saml.assertion.signature": "false",
+        "saml.force.post.binding": "false",
+        "saml.multivalued.roles": "false",
+        "saml.encrypt": "false",
+        "oauth2.device.authorization.grant.enabled": "false",
+        "backchannel.logout.revoke.offline.tokens": "false",
+        "saml.server.signature": "false",
+        "saml.server.signature.keyinfo.ext": "false",
+        "use.refresh.tokens": "true",
+        "exclude.session.state.from.auth.response": "false",
+        "oidc.ciba.grant.enabled": "false",
+        "saml.artifact.binding": "false",
+        "backchannel.logout.session.required": "true",
+        "client_credentials.use_refresh_token": "false",
+        "saml_force_name_id_format": "false",
+        "require.pushed.authorization.requests": "false",
+        "saml.client.signature": "false",
+        "tls.client.certificate.bound.access.tokens": "false",
+        "saml.authnstatement": "false",
+        "display.on.consent.screen": "false",
+        "saml.onetimeuse.condition": "false"
+      },
+      "authenticationFlowBindingOverrides": {},
+      "fullScopeAllowed": true,
+      "nodeReRegistrationTimeout": -1,
+      "protocolMappers": [
+        {
+          "id": "f83c20f4-0b01-47f2-8478-1bca06dbf560",
+          "name": "validation-service",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "consentRequired": false,
+          "config": {
+            "included.client.audience": "validation-service",
             "id.token.claim": "false",
             "access.token.claim": "true",
             "userinfo.token.claim": "false"
